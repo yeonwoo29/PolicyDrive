@@ -1,0 +1,133 @@
+project_name: nusc_occlusion_clip
+version: v1.0-trainval
+
+files:
+  existing_manifest_jsonl: exports/vehicle_crops_trainval_6view_manifest.jsonl
+  existing_manifest_summary: exports/vehicle_crops_trainval_6view_manifest.summary.json
+  recovered_manifest_csv: outputs/manifest.csv
+  recovered_manifest_jsonl: outputs/manifest_car.jsonl
+  inspection_report_json: outputs/dataset_inspection_report.json
+  inspection_report_md: outputs/dataset_inspection_report.md
+  labels_csv: outputs/labels_multilabel.csv
+  labels_jsonl: outputs/labels_multilabel.jsonl
+  label_stats_json: outputs/label_stats.json
+  split_json: outputs/splits.json
+  metrics_json: outputs/metrics.json
+  metrics_md: outputs/metrics.md
+  inference_json: outputs/inference_example.json
+  visualizations_dir: visualizations
+  plots_dir: outputs/plots
+  checkpoints_dir: runs/checkpoints
+  smoke_run_dir: runs/smoke
+
+dataset:
+  target_category: car
+  valid_target_categories:
+    - car
+  camera_names:
+    - CAM_FRONT_LEFT
+    - CAM_FRONT
+    - CAM_FRONT_RIGHT
+    - CAM_BACK_LEFT
+    - CAM_BACK
+    - CAM_BACK_RIGHT
+  min_visibility_tokens:
+    - "1"
+    - "2"
+    - "3"
+    - "4"
+  min_crop_side_px: 24
+  bbox_margin_ratio: 0.2
+  inspection_sample_size: 256
+  sample_validation_rows: 64
+
+label_generation:
+  min_target_box_area: 1600.0
+  min_occluder_box_area: 250.0
+  iou_threshold_for_candidate_occluder: 0.01
+  min_intersection_over_target_area: 0.015
+  depth_margin_meters: 0.2
+  proxy_disk_radius_pixels: 6
+  min_proxy_coverage: 0.3
+  boundary_occlusion_margin_pixels: 4
+  ignore_if_projection_outside_image_margin: 12
+  ignore_if_depth_invalid: true
+  visibility_priority:
+    - "1"
+    - "2"
+    - "3"
+    - "4"
+  max_candidate_occluders: 32
+  save_visualizations: 12
+  default_max_samples: 256
+  proxy_sample_grid_step: 2
+  selection_mode: random
+  selection_seed: 7
+
+part_proxies:
+  roof_longitudinal_ratio: 0.82
+  roof_lateral_ratio: 0.82
+  roof_height_ratio: 1.0
+  wheel_longitudinal_ratio: 0.78
+  wheel_lateral_ratio: 0.86
+  wheel_height_ratio: 0.08
+  light_longitudinal_ratio: 0.92
+  light_lateral_ratio: 0.78
+  light_height_ratio: 0.34
+  axis_draw_length_meters: 1.2
+
+training:
+  model_name: ViT-B/32
+  image_size: 224
+  batch_size: 16
+  num_workers: 4
+  epochs: 1
+  learning_rate: 5.0e-6
+  weight_decay: 1.0e-4
+  warmup_steps: 8
+  amp: true
+  freeze_text_encoder: true
+  freeze_visual_encoder: false
+  prompt_ensemble: mean
+  prompt_direction_mode: positive_minus_negative
+  similarity_scale_init: 5.0
+  similarity_scale_max: 20.0
+  trainable_similarity_scale: true
+  trainable_label_bias: true
+  pos_weight_strategy: inverse_frequency
+  max_pos_weight: 8.0
+  use_asymmetric_bce: false
+  asymmetric_gamma_neg: 4.0
+  asymmetric_gamma_pos: 1.0
+  color_jitter_strength: 0.08
+  blur_probability: 0.1
+  blur_kernel_size: 3
+  gaussian_noise_std: 0.01
+  train_limit: 96
+  val_limit: 32
+  seed: 7
+
+evaluation:
+  default_threshold: 0.5
+  threshold_sweep:
+    - 0.10
+    - 0.15
+    - 0.20
+    - 0.25
+    - 0.30
+    - 0.35
+    - 0.40
+    - 0.45
+    - 0.50
+    - 0.55
+    - 0.60
+    - 0.65
+    - 0.70
+    - 0.75
+    - 0.80
+
+smoke:
+  label_subset_size: 160
+  train_limit: 96
+  val_limit: 32
+  visualization_count: 8

@@ -1,0 +1,59 @@
+{
+  "mode": "full",
+  "num_rows": 34149,
+  "has_native_factorized_schema": true,
+  "coarse_counter": {
+    "turn_left": 1830,
+    "go_straight": 29969,
+    "turn_right": 2350
+  },
+  "fine_counter": {
+    "nominal": 24027,
+    "missing": 1067,
+    "keep_follow": 3187,
+    "lane_change_left": 9,
+    "stop_creep": 1437,
+    "yield": 76,
+    "stop": 4339,
+    "lane_change_right": 7
+  },
+  "combined_counter": {
+    "left_nominal": 1748,
+    "straight_nominal": 20009,
+    "missing": 1067,
+    "straight_keep_follow": 3187,
+    "straight_lane_change_left": 9,
+    "straight_stop_creep": 1418,
+    "straight_yield": 73,
+    "right_nominal": 2270,
+    "straight_stop": 4339,
+    "straight_lane_change_right": 7,
+    "left_yield": 3,
+    "left_stop_creep": 12,
+    "right_stop_creep": 7
+  },
+  "label_status_counter": {
+    "ok": 26615,
+    "low_confidence": 6463,
+    "skipped": 850,
+    "contradiction_abstain": 140,
+    "topology_unresolved": 77,
+    "contradiction_resolved": 4
+  },
+  "low_conf_counter": {
+    "confident": 26615,
+    "low_confidence": 7534
+  },
+  "ambiguous_counter": {
+    "clean": 34005,
+    "contradiction": 144
+  },
+  "invalid_counter": {
+    "skipped": 850,
+    "keep_follow": 976,
+    "lane_change_right": 38,
+    "lane_change_left": 17,
+    "topology_unresolved": 1
+  },
+  "mismatch_count": 7534
+}

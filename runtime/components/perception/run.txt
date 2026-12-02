@@ -1,0 +1,22 @@
+test
+python tools/test.py   configs/perception/perception-r50-nuimage-cbgs.py   work_dirs/perception-r50-nuimage-cbgs/epoch_20_ema.pth   --eval bbox
+
+
+test(결과파일까지 저장)
+python tools/test.py \
+  configs/perception/perception-r50-nuimage-cbgs.py \
+  work_dirs/perception-r50-nuimage-cbgs/epoch_20_ema.pth \
+  --out work_dirs/perception-r50-nuimage-cbgs/results.pkl \
+  --eval bbox
+
+
+  간접경로 생성
+  rm -f data/nuscenes
+  ln -s /data/nuscene data/nuscenes
+
+  미니콘다 (가상환경 안보이는 경우)
+  source ~/miniconda3/etc/profile.d/conda.sh
+
+
+  train(테스트용)
+  python tools/train.py configs/perception/perception-r50-nuimage-cbgs.py   --gpu-id 0   --validate   --cfg-options data.samples_per_gpu=2 data.workers_per_gpu=4

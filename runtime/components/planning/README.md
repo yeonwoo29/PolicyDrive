@@ -1,0 +1,91 @@
+<div align="center">
+<img src="assets/logo.png" width="80">
+<h1>Planning</h1>
+<h3>Truncated Diffusion Model for End-to-End Autonomous Driving</h3>
+
+[Bencheng Liao](https://github.com/LegendBC)<sup>1,2</sup>, [Shaoyu Chen](https://scholar.google.com/citations?user=PIeNN2gAAAAJ&hl=en&oi=sra)<sup>2,3</sup>, Haoran Yin<sup>3</sup>, [Bo Jiang](https://scholar.google.com/citations?user=UlDxGP0AAAAJ&hl=en)<sup>2</sup>, [Cheng Wang](https://scholar.google.com/citations?user=PdJIyPIAAAAJ&hl=zh-CN)<sup>1,2</sup>, [Sixu Yan](https://github.com/Yansixu/)<sup>2</sup>, Xinbang Zhang<sup>3</sup>, Xiangyu Li<sup>3</sup>, Ying Zhang<sup>3</sup>, [Qian Zhang](https://scholar.google.com/citations?user=pCY-bikAAAAJ&hl=zh-CN)<sup>3</sup>, [Xinggang Wang](https://xwcv.github.io)<sup>2 :email:</sup>
+ 
+<sup>1</sup> Institute of Artificial Intelligence, HUST, <sup>2</sup> School of EIC, HUST, <sup>3</sup> Horizon Robotics
+
+(<sup>:email:</sup>) corresponding author, xgwang@hust.edu.cn
+
+
+[![Planning](https://img.shields.io/badge/Paper-Planning-2b9348.svg?logo=arXiv)](https://arxiv.org/abs/2411.15139)&nbsp;
+[![huggingface weights](https://img.shields.io/badge/%F0%9F%A4%97%20Weights-Planning-yellow)](https://huggingface.co/hustvl/Planning)&nbsp;
+
+
+
+</div>
+
+## News
+* **` Jan. 18th, 2025`:** We release the initial version of code and weight on nuScenes, along with documentation and training/evaluation scripts.
+* **` Dec. 16th, 2024`:** We release the initial version of code and weight on NAVSIM, along with documentation and training/evaluation scripts.
+* **` Nov. 25th, 2024`:** We released our paper on [Arxiv](https://arxiv.org/abs/2411.15139). Code/Models are coming soon. Please stay tuned! ☕️
+
+
+## Table of Contents
+- [Introduction](#introduction)
+- [Video Demo on Real-world Application](#video-demo-on-real-world-application)
+- [Getting Started](#getting-started)
+- [Contact](#contact)
+- [Acknowledgement](#acknowledgement)
+- [Citation](#citation)
+
+## Introduction
+Diffusion policy exhibits promising multimodal property and distributional expressivity in robotic field, while not ready for real-time end-to-end autonomous driving in more dynamic and open-world traffic scenes. To bridge this gap, we propose a novel truncated diffusion model, Planning, for real-time end-to-end autonomous driving, which is much faster (10x reduction in diffusion denoising steps), more accurate (3.5 higher PDMS on NAVSIM), and more diverse (64% higher mode diversity score) than the vanilla diffusion policy. Without bells and whistles, Planning achieves record-breaking 88.1 PDMS on NAVSIM benchmark with the same ResNet-34 backbone by directly learning from human demonstrations, while running at a real-time speed of 45 FPS.
+
+<div align="center"><b>Truncated Diffusion Policy.</b>
+<img src="assets/truncated_diffusion_policy.png" />
+<b>Pipeline of Planning. Planning is highly flexible to integrate with onboard sensor data and existing perception modules.</b>
+<img src="assets/pipeline.png" />
+</div>
+
+
+
+## Video Demo on Real-world Application
+
+
+https://github.com/user-attachments/assets/bd2364f3-73fd-4c29-b8b2-ead11f78926d
+
+
+
+
+
+## Getting Started
+
+- [Training and Evaluation](docs/train_eval.md)
+
+
+## Checkpoint
+> Results on NAVSIM
+
+
+| Method | Model Size | Backbone | PDMS | Weight Download |
+| :---: | :---: | :---: | :---:  | :---: |
+| Planning | 60M | [ResNet-34](https://huggingface.co/timm/resnet34.a1_in1k) | [88.1](https://github.com/hustvl/Planning/releases/download/Planning_88p1_PDMS_Eval_file/planning_88p1_PDMS.csv) | [Hugging Face](https://huggingface.co/hustvl/Planning) |
+
+> Results on nuScenes
+
+
+| Method | Backbone | Weight | Log | L2 (m) 1s | L2 (m) 2s | L2 (m) 3s | L2 (m) Avg | Col. (%) 1s | Col. (%) 2s | Col. (%) 3s | Col. (%) Avg |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---:| :---: | :---: | :---: | :---: | :---: |
+| Planning | ResNet-50 | [HF](https://huggingface.co/hustvl/Planning) | [Github](https://github.com/hustvl/Planning/releases/download/Planning_nuScenes/planning_stage2.log.log) |  0.27 | 0.54  | 0.90 |0.57 | 0.03  | 0.05 | 0.16 | 0.08  |
+
+
+## Contact
+If you have any questions, please contact [Bencheng Liao](https://github.com/LegendBC) via email (bcliao@hust.edu.cn).
+
+## Acknowledgement
+Planning is inspired by prior open-source work in autonomous-driving perception and planning.
+
+## Citation
+If you find Planning is useful in your research or applications, please consider giving us a star 🌟 and citing it by the following BibTeX entry.
+
+```bibtex
+ @article{planning,
+  title={Planning: Truncated Diffusion Model for End-to-End Autonomous Driving},
+  author={Bencheng Liao and Shaoyu Chen and Haoran Yin and Bo Jiang and Cheng Wang and Sixu Yan and Xinbang Zhang and Xiangyu Li and Ying Zhang and Qian Zhang and Xinggang Wang},
+  journal={arXiv preprint arXiv:2411.15139},
+  year={2024}
+}
+```

@@ -1,0 +1,13 @@
+Rooftop-Front-Left occlusion
+Rooftop-Front-Right occlusion
+Rooftop-Rear-Left occlusion
+Rooftop-Rear-Right occlusion
+Light-Front-Left occlusion
+Light-Front-Right occlusion
+Light-Rear-Left occlusion
+Light-Rear-Right occlusion
+Wheel-Front-Left occlusion
+Wheel-Front-Right occlusion
+Wheel-Rear-Left occlusion
+Wheel-Rear-Right occlusion
+No occlusion

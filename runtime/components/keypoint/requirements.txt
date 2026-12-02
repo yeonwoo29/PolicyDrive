@@ -1,0 +1,13 @@
+# Install torch and torchvision separately to match your CUDA or CPU runtime.
+# Example (CUDA 11.8): python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+Cython
+easydict
+matplotlib
+numba
+opencv-python
+Pillow
+progress
+pycocotools
+scipy
+tensorboardX
+tqdm
